@@ -23,7 +23,8 @@ def read_student(filename):
 
         # The value associated with the key "courses" is a list
         print("Courses:")
-        for course in data["courses"]:
+        courses = data["courses"]
+        for course in courses:
             print(course)
 
 
@@ -34,7 +35,6 @@ def read_books(filename):
         # Read an array of JSON objects into a list of dictionaries
         data = json.load(file)
 
-        # Each dictionary contains information about one book
         for book in data:
             print("Title:", book["title"])
             print("Author:", book["author"])
@@ -63,8 +63,8 @@ def main():
     print()
     read_books("books.json")
 
-    available = find_available_books("books.json")
-    print("Available books:", available)
+    #available = find_available_books("books.json")
+    #print("Available books:", available)
 
 
 if __name__ == "__main__":
